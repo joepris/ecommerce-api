@@ -7,7 +7,7 @@ const User = require("./models/User");
 passport.use(new GoogleStrategy({
     clientID: process.env.CLIENT_ID,
     clientSecret: process.env.CLIENT_SECRET,
-    callbackURL: "https://ygvhinb8yd.execute-api.us-east-2.amazonaws.com/production/users/google/callback",
+    callbackURL: "https://ecommerce-api-q2ru.onrender.com/users/google/callback",
     proxy: true,
     passReqToCallback: true,
     scope: [
