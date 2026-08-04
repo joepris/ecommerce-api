@@ -52,7 +52,7 @@ module.exports.registerUser = (req, res, next) => {
         // const confirmationUrl = `http://localhost:${process.env.PORT}/users/verify?token=${verificationToken}`;
         const confirmationUrl_Seth = `http://zuitt-bootcamp-prod-620-9810-cruzat.s3-website.us-east-1.amazonaws.com/verify?token=${verificationToken}`;
         const confirmationUrl_Joe = `http://zuitt-bootcamp-prod-620-9814-calpito.s3-website.us-east-1.amazonaws.com/verify?token=${verificationToken}`;
-
+        const confirmationUrl_vercel = `https://vaultech-ecommerce.vercel.app/verify?token=${verificationToken}`;
         return transporter.sendMail({
             from: `"VaulTech" <${process.env.GMAIL_USER}>`,
             to: email,
@@ -60,6 +60,7 @@ module.exports.registerUser = (req, res, next) => {
             html: `<p>Thank you for signing up! Please confirm your email address by clicking the link below:</p>
                     <a href="${confirmationUrl_Seth}">If registering through Sir Seth: ${confirmationUrl_Seth}</a>
                     <a href="${confirmationUrl_Joe}">If registering through Sir Joe: ${confirmationUrl_Joe}</a>
+                    <a href="${confirmationUrl_vercel}">If registering through Vercel: ${confirmationUrl_vercel}</a>
                     <p>This link will expire in 1 hour.</p>`
         })
         .then((result) => {

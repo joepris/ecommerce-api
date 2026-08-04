@@ -23,7 +23,8 @@ function originFromReferer(referer) {
 const DEFAULT_FRONTENDS = [
     "http://localhost:5173",
     "http://zuitt-bootcamp-prod-620-9810-cruzat.s3-website.us-east-1.amazonaws.com",
-    "http://zuitt-bootcamp-prod-620-9814-calpito.s3-website.us-east-1.amazonaws.com",
+    "http://zuitt-bootcamp-prod-620-9814-calpito.s3-website.us-east-1.amazonaws.com",,
+    "https://vaultech-ecommerce.vercel.app"
 ];
 
 const ALLOWED_FRONTENDS = [...new Set([
