@@ -13,6 +13,7 @@ const orderRoutes = require("./routes/order");
 const { errorHandler } = require("./middleware/auth");
 
 const app = express();
+app.set("trust proxy", 1);
 
 const corsOptions = {
     origin: ['http://localhost:8000/', 
@@ -30,7 +31,11 @@ app.use(cors());
 app.use(session({
     secret: process.env.CLIENT_SECRET,
     resave: false,
-    saveUninitialized: false
+    saveUninitialized: false,
+    cookie: {
+      secure: true,
+      sameSite: "none"
+    }
 }))
 
 mongoose.connect(process.env.MONGODB_STRING);
